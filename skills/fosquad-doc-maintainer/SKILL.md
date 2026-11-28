@@ -13,7 +13,7 @@ Make the next maintainer faster at finding the owner, understanding a contract a
 ## 1. Establish scope
 
 1. Read the active checkout's `AGENTS.md` and any nearer instructions before editing.
-2. Determine the game root from the working directory and Git, not from this skill's installed location. A global installation may point to another checkout.
+2. Determine the game root from the working directory and Git, not from this skill's installed location. Resolve paths against the active checkout.
 3. Inspect Git status without staging or reverting anything. Preserve earlier user changes.
 4. Start with `Docs/README.md`; use `Docs/Systems.md` for gameplay and `Docs/FOSquadWorkspace.md` for the engine connection and local commands.
 5. Read [references/repository-map.md](references/repository-map.md) for evidence anchors and boundaries. Read only the relevant feature doc next.
@@ -57,7 +57,7 @@ Classify the change as `no-doc`, `map-only`, `feature-doc`, `contract-flow`, `ow
 
 The canonical source is `skills/fosquad-doc-maintainer/` in the game repository. Its references are relative to this `SKILL.md`; implementation paths in those references are relative to the **target game checkout**.
 
-Local installation uses a symlink from `~/.agents/skills/fosquad-doc-maintainer` to the canonical directory. Do not overwrite an existing independent installation without inspecting it. This is a live local installation, not a Git/npm publication or an immutable release. Refresh Pi with `/reload` or start a new session after installation; `/skill:fosquad-doc-maintainer` explicitly loads it. Other agents can read the canonical file directly.
+Project-only installation uses `.agents/skills/fosquad-doc-maintainer -> ../../skills/fosquad-doc-maintainer` in the game checkout. Do not install this skill under `~/.agents/skills/` or another global skill directory. Inspect an existing destination before changing it; keep one canonical source rather than a copied installation. Pi discovers it in this repository, not unrelated projects. Refresh Pi with `/reload` or start a new session after changing installation; `/skill:fosquad-doc-maintainer` explicitly loads it when available. Other agents can read the canonical file directly.
 
 No scripts, dependencies, test suites or remote publication are bundled. The references together replace the QSD-specific scanner/auditor assumptions.
 
